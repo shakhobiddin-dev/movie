@@ -12,7 +12,8 @@ let title = document.querySelector(".title");
 let btn = document.querySelector(".btn");
 
 let movieType = window.localStorage.getItem("movieType");
-let pageNumber = window.localStorage.getItem("pageNumber");
+let pageNumber = window.localStorage.getItem("pageNumber") ? window.localStorage.getItem("pageNumber") : window.localStorage.setItem("pageNumber", 1);
+
 title.textContent = pageNumber;
 
 btns.forEach((btn) => {
@@ -29,9 +30,9 @@ btns.forEach((btn) => {
 async function renderMovies(movieType, pageNumber, search, min, max, score) {
     let url = movieType == "popular" ? urlPopular : movieType == "upcoming" ? urlUpComing : urlTop;
     url += pageNumber ? `&page=${pageNumber}` : "";
-    let movies = await fetch(url);
+    let movies = await axios.get(url);
+    movies = movies.data;
 
-    movies = await movies.json();
     append.innerHTML = null;
 
     // Search engine
@@ -43,8 +44,9 @@ async function renderMovies(movieType, pageNumber, search, min, max, score) {
     movies = score ? movies.filter((movie) => movie.vote_average >= score) : movies;
 
     // Movie
+    let lists = ``;
     for (const movie of movies) {
-        append.innerHTML += `
+        lists += `
             <div class="movie">
                     <img src="https://image.tmdb.org/t/p/w500/${movie.backdrop_path}" alt="Fast &amp; Furious Presents: Hobbs &amp; Shaw">
                    <div class="movie-info">
@@ -54,6 +56,7 @@ async function renderMovies(movieType, pageNumber, search, min, max, score) {
                     <span class="date">${movie.release_date}</span>
                 </div>`;
     }
+    append.innerHTML = lists;
 }
 
 function nextBtn() {

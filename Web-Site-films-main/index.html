@@ -1,51 +1,52 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="./main.css">
-    <title>Document</title>
-</head>
-<body>
-    
-    <div>
+    <head>
+        <meta charset="UTF-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="stylesheet" href="./main.css" />
+        <title>Document</title>
+    </head>
+    <body>
+        <div>
             <div class="header-inner">
                 <div class="container rel">
-                      <div class="row2">
+                    <div class="row2">
                         <button value="top_rated" class="btns">Top Rated</button>
                         <button value="popular" class="btns">Popular</button>
                         <button value="upcoming" class="btns">Upcoming</button>
-                      </div>
-                      <div class="fl" >
+                    </div>
+                    <div class="fl">
                         <div class="row1">
-                            <input type="text" placeholder="Name of the movie" id="search">
+                            <input type="text" placeholder="Name of the movie" id="search" />
                         </div>
                         <div class="row1">
-                            <input type="number" placeholder="start year" id="min">
-                            <input type="number" placeholder="end year" id="max">
+                            <input type="number" placeholder="start year" id="min" />
+                            <input type="number" placeholder="end year" id="max" />
                         </div>
                         <div class="row1">
-                            <input type="number" placeholder="rate" id="score">
+                            <input type="number" placeholder="rate" id="score" />
                         </div>
                         <button class="btn" type="button">SEARCH</button>
-                      </div>
+                    </div>
                 </div>
             </div>
-          
-       <div class="container">
-        <div class="append">
-            
-            
+
+            <div class="container">
+                <div class="append"></div>
+                <div class="pn">
+                    <button onclick="prevBtn()" class="prev">prev</button>
+                    <span class="title">1</span>
+                    <button onclick="nextBtn()" class="next">next</button>
+                </div>
+            </div>
         </div>
-        <div class="pn">
-            <button onclick="prevBtn()" class="prev">prev</button>
-            <span class="title">1</span>
-            <button onclick="nextBtn()" class="next">next</button>
-        </div>
-       </div>
-    </div>
-    
-    <script src="./index.js" ></script>
-</body>
+        <script
+            src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.22.0/axios.min.js"
+            integrity="sha512-Ml1VSBN6EvztM6zQK5FonKCmVH0+B41XRNBudijG+BSfhBhBFzXHphiMbjuTklwUQz0iw5714Ywaw8PO4N1Z1g=="
+            crossorigin="anonymous"
+            referrerpolicy="no-referrer"
+        ></script>
+        <script src="./index.js"></script>
+    </body>
 </html>
